@@ -38,9 +38,9 @@ function poseShot(name) {
   if (name === 'cover') {
     chosenMode = 'story';
     game = newGame('story', 0, save);
-    [0, 1, 3].forEach((i) => game.found.add(i));
-    game.streak = 3;
-    game.bestStreak = 3;
+    [0, 1, 3, 5].forEach((i) => game.found.add(i));
+    game.streak = 4;
+    game.bestStreak = 4;
     game.freezeLeft = 3.4;
     game.freezeCharge = 2;
     game.cursor = { x: 0.78, y: 0.84, panel: 1 };
@@ -52,10 +52,10 @@ function poseShot(name) {
     screen = 'play';
   } else if (name === 'rush') {
     chosenMode = 'rush';
-    game = newGame('rush', 4, save);
-    [0, 2, 4, 5].forEach((i) => game.found.add(i));
-    game.streak = 4;
-    game.bestStreak = 4;
+    game = newGame('rush', 9, save);
+    [0, 2, 4, 5, 7].forEach((i) => game.found.add(i));
+    game.streak = 5;
+    game.bestStreak = 5;
     game.freezeCharge = 2;
     game.timeLeft = 37;
     game.score = 2400;
@@ -64,23 +64,26 @@ function poseShot(name) {
     game.messageUntil = now + 60;
     screen = 'play';
   } else if (name === 'map') {
-    for (let i = 0; i < 23; i += 1) if (!save.curios.includes(i)) save.curios.push(i);
-    save.stars = { 'dawn-glasshouse': 3, 'orchid-hall': 2, 'fern-grotto': 3, 'koi-atrium': 1 };
+    for (let i = 0; i < 47; i += 1) if (!save.curios.includes(i)) save.curios.push(i);
+    save.stars = {
+      'dawn-glasshouse': 3, 'orchid-hall': 2, 'fern-grotto': 3, 'koi-atrium': 1,
+      'lantern-dusk': 2,
+    };
     screen = 'map';
   } else if (name === 'result') {
     chosenMode = 'master';
-    game = newGame('master', 7, save);
-    SCENES[7].diffs.forEach((diff, i) => game.found.add(i));
+    game = newGame('master', 11, save);
+    SCENES[11].diffs.forEach((diff, i) => game.found.add(i));
     game.score = 3850;
     game.timeLeft = 48;
-    game.bestStreak = 5;
-    game.taps = 8;
+    game.bestStreak = 6;
+    game.taps = 11;
     game.wrongTaps = 1;
-    game.newCurios = [49, 50, 51];
-    for (let i = 0; i < 31; i += 1) if (!save.curios.includes(i)) save.curios.push(i);
+    game.newCurios = [110, 111, 112];
+    for (let i = 0; i < 71; i += 1) if (!save.curios.includes(i)) save.curios.push(i);
     game.finished = {
-      cleared: true, stars: 3, found: 7, total: 7,
-      accuracy: 0.875, secondsLeft: 48, bestStreak: 5,
+      cleared: true, stars: 3, found: 10, total: 10,
+      accuracy: 0.91, secondsLeft: 48, bestStreak: 6,
     };
     screen = 'result';
   }
@@ -93,7 +96,7 @@ function drawMenu() {
   ctx.fillText('The Clockwork Conservatory', VIEW.w / 2, 158);
   ctx.fillStyle = '#ffffff';
   ctx.font = '700 25px Georgia, serif';
-  ctx.fillText('Spot 7 differences in each of 8 glasshouse scenes.', VIEW.w / 2, 202);
+  ctx.fillText('Spot 10 differences in each of 12 glasshouse scenes — 120 in all.', VIEW.w / 2, 202);
   ctx.fillStyle = '#8cd2ff';
   ctx.font = '800 24px Georgia, serif';
   ctx.fillText('Every find rewinds the clock — chain 3 finds and time freezes.', VIEW.w / 2, 240);
@@ -109,10 +112,10 @@ function drawMenu() {
     });
   });
   buttons.push({ id: 'play', x: 440, y: 440, w: 400, h: 76, label: '▶  ENTER THE CONSERVATORY', fontSize: 24, accent: '#7dff9a' });
-  buttons.push({ id: 'map', x: 440, y: 536, w: 400, h: 60, label: 'MAP & CURIO CODEX (56)', fontSize: 20 });
+  buttons.push({ id: 'map', x: 440, y: 536, w: 400, h: 60, label: 'MAP & CURIO CODEX (120)', fontSize: 20 });
   ctx.fillStyle = '#a8c8b8';
   ctx.font = '600 16px Verdana, sans-serif';
-  ctx.fillText(`Curios collected ${save.curios.length} / 56 · Best score ${save.bestScore} · Mouse or arrows + Space`, VIEW.w / 2, 640);
+  ctx.fillText(`Curios collected ${save.curios.length} / 120 · Best score ${save.bestScore} · Mouse or arrows + Space`, VIEW.w / 2, 640);
 }
 
 function drawPlay(now) {

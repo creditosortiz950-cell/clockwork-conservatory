@@ -1,11 +1,11 @@
 // modes.js — the three ways to play the conservatory, and the rules each
-// one bends. Story walks the eight scenes in order; Rush chains scenes
+// one bends. Story walks the twelve scenes in order; Rush chains scenes
 // against one 90-second clock; Master removes hints and pays double.
 
 export const MODES = {
   story: {
     id: 'story', name: 'STORY', clock: 180, hints: 3, scoreScale: 1,
-    blurb: 'Eight scenes in order · 3:00 a scene · 3 hints',
+    blurb: 'Twelve scenes in order · 3:00 a scene · 3 hints',
   },
   rush: {
     id: 'rush', name: '90s RUSH', clock: 90, hints: 2, scoreScale: 2,

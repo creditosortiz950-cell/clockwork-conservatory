@@ -6,7 +6,7 @@ import { SCENES, curioIndex } from './levels-data.js';
 import { MODES, starsFor } from './modes.js';
 import { playFind, playFreeze, playWrong, playHint, playFanfare } from './audio.js';
 
-const SAVE_KEY = 'clockwork-conservatory-save-v1';
+const SAVE_KEY = 'clockwork-conservatory-save-v2';
 
 export function loadSave() {
   try {
@@ -39,7 +39,7 @@ export function newGame(modeId, sceneIndex, save) {
     wrongTaps: 0,
     score: 0,
     scenesCleared: 0,
-    message: 'Find the 7 differences — chain finds to freeze the clock!',
+    message: 'Find the 10 differences — chain finds to freeze the clock!',
     messageUntil: 0,
     lastFindAt: -10,
     newCurios: [],

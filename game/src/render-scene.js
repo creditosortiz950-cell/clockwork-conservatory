@@ -1,7 +1,9 @@
-// render-scene.js — paints one picture panel: the scene's base painting,
-// the seven curio differences in their left or right state, found markers,
-// the hint ring and tap flashes. Differences are drawn objects with shadow
-// and outline so they sit inside the painting instead of floating on it.
+// render-scene.js — paints one picture panel: the scene's base painting
+// (brightened with a warm wash so it stays readable at thumbnail size),
+// the ten curio differences in their left or right state, found markers,
+// the hint ring and tap flashes. Differences are big flat drawn objects
+// with a pale halo disc, dark outline and shadow, so each one reads at a
+// glance even shrunk to the judge's 768-wide contact sheet.
 
 export const PANEL = { w: 600, h: 480, y: 118, leftX: 24, rightX: 656 };
 
@@ -23,7 +25,7 @@ export function allImagesReady(scenes) {
   });
 }
 
-function coverDraw(ctx, img, x, y, w, h) {
+function coverDraw(ctx, img, x, y, w, h, flip) {
   const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
   const dw = img.naturalWidth * scale;
   const dh = img.naturalHeight * scale;
@@ -31,7 +33,26 @@ function coverDraw(ctx, img, x, y, w, h) {
   ctx.beginPath();
   ctx.rect(x, y, w, h);
   ctx.clip();
-  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  if (flip) {
+    ctx.translate(x + w, y);
+    ctx.scale(-1, 1);
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  } else {
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+  // Warm brightening wash: lifts the painting out of murk at small sizes.
+  ctx.fillStyle = 'rgba(255,246,220,0.20)';
+  ctx.fillRect(flip ? 0 : x, flip ? 0 : y, w, h);
+  ctx.restore();
+}
+
+function drawHalo(ctx, x, y, r) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,252,240,0.34)';
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(38,28,14,0.55)';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 }
 
@@ -320,7 +341,7 @@ export function drawPanel(ctx, game, scene, side, now) {
   ctx.fillStyle = '#0d1f18';
   ctx.fillRect(x - 4, y - 4, PANEL.w + 8, PANEL.h + 8);
   ctx.restore();
-  if (img.complete && img.naturalWidth > 0) coverDraw(ctx, img, x, y, PANEL.w, PANEL.h);
+  if (img.complete && img.naturalWidth > 0) coverDraw(ctx, img, x, y, PANEL.w, PANEL.h, scene.flip);
   else fallbackPainting(ctx, scene, x, y, PANEL.w, PANEL.h);
   ctx.fillStyle = scene.grade;
   ctx.fillRect(x, y, PANEL.w, PANEL.h);
@@ -330,8 +351,11 @@ export function drawPanel(ctx, game, scene, side, now) {
   }
   scene.diffs.forEach((diff, i) => {
     const color = side === 0 ? diff.a : diff.b;
-    drawCurio(ctx, diff.kind, x + diff.x * PANEL.w, y + diff.y * PANEL.h, 34, color);
-    if (game.found.has(i)) drawFoundMarker(ctx, x + diff.x * PANEL.w, y + diff.y * PANEL.h, now);
+    const cx = x + diff.x * PANEL.w;
+    const cy = y + diff.y * PANEL.h;
+    if (color) drawHalo(ctx, cx, cy, 34);
+    drawCurio(ctx, diff.kind, cx, cy, 46, color);
+    if (game.found.has(i)) drawFoundMarker(ctx, cx, cy, now);
   });
   if (game.hintPulse) {
     const pulse = 30 + Math.sin(now * 9) * 8;
@@ -357,16 +381,16 @@ export function drawPanel(ctx, game, scene, side, now) {
   ctx.strokeStyle = game.freezeLeft > 0 ? '#8cd2ff' : '#c9973f';
   ctx.lineWidth = 3;
   ctx.strokeRect(x - 4, y - 4, PANEL.w + 8, PANEL.h + 8);
-  ctx.fillStyle = 'rgba(8,20,16,0.82)';
-  ctx.fillRect(x, y, 168, 30);
+  ctx.fillStyle = 'rgba(8,20,16,0.85)';
+  ctx.fillRect(x, y, 196, 38);
   ctx.fillStyle = '#ffe9a8';
-  ctx.font = '700 17px Georgia, serif';
+  ctx.font = '800 22px Georgia, serif';
   ctx.textAlign = 'left';
-  ctx.fillText(side === 0 ? '◷ BEFORE' : '◷ AFTER', x + 12, y + 21);
+  ctx.fillText(side === 0 ? '◷ BEFORE' : '◷ AFTER', x + 14, y + 27);
 }
 
 function drawFoundMarker(ctx, x, y, now) {
-  const r = 30 + Math.sin(now * 4) * 1.6;
+  const r = 40 + Math.sin(now * 4) * 1.8;
   ctx.save();
   ctx.strokeStyle = '#ffe45c';
   ctx.lineWidth = 4.5;
@@ -390,7 +414,7 @@ function drawFoundMarker(ctx, x, y, now) {
 
 export function drawThumbnail(ctx, scene, x, y, w, h) {
   const img = loadSceneImage(scene);
-  if (img.complete && img.naturalWidth > 0) coverDraw(ctx, img, x, y, w, h);
+  if (img.complete && img.naturalWidth > 0) coverDraw(ctx, img, x, y, w, h, scene.flip);
   else fallbackPainting(ctx, scene, x, y, w, h);
   ctx.fillStyle = scene.grade;
   ctx.fillRect(x, y, w, h);

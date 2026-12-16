@@ -30,15 +30,15 @@ export function drawBanner(ctx, game) {
   ctx.fillRect(0, 62, VIEW.w, 3);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#ffe9a8';
-  ctx.font = '700 24px Georgia, serif';
-  ctx.fillText('CLOCKWORK CONSERVATORY', 24, 40);
+  ctx.font = '800 29px Georgia, serif';
+  ctx.fillText('CLOCKWORK CONSERVATORY', 24, 42);
   ctx.textAlign = 'right';
   ctx.fillStyle = game && game.freezeLeft > 0 ? '#8cd2ff' : '#ffd93d';
-  ctx.font = '800 21px Georgia, serif';
+  ctx.font = '800 27px Georgia, serif';
   const banner = game && game.freezeLeft > 0
-    ? '❄ TIME FROZEN — CHAIN FINDS TO FREEZE THE CLOCK ❄'
-    : 'EVERY FIND REWINDS THE CLOCK — CHAIN TO FREEZE TIME';
-  ctx.fillText(banner, VIEW.w - 24, 40);
+    ? '❄ TIME FROZEN! ❄'
+    : 'CHAIN FINDS TO FREEZE TIME ❄';
+  ctx.fillText(banner, VIEW.w - 24, 42);
 }
 
 function hudBox(ctx, x, y, w, label, value, accent) {
@@ -51,11 +51,11 @@ function hudBox(ctx, x, y, w, label, value, accent) {
   ctx.stroke();
   ctx.textAlign = 'center';
   ctx.fillStyle = '#a8c8b8';
-  ctx.font = '700 12px Verdana, sans-serif';
-  ctx.fillText(label, x + w / 2, y + 16);
+  ctx.font = '800 13px Verdana, sans-serif';
+  ctx.fillText(label, x + w / 2, y + 15);
   ctx.fillStyle = '#ffffff';
-  ctx.font = `800 ${value.length > 15 ? 17 : 21}px Verdana, sans-serif`;
-  ctx.fillText(value, x + w / 2, y + 38);
+  ctx.font = `800 ${value.length > 15 ? 18 : 25}px Verdana, sans-serif`;
+  ctx.fillText(value, x + w / 2, y + 39);
 }
 
 export function formatClock(seconds) {
@@ -66,8 +66,8 @@ export function formatClock(seconds) {
 export function drawHud(ctx, game, now) {
   const scene = sceneOf(game);
   const y = 70;
-  hudBox(ctx, 24, y, 250, `SCENE ${game.sceneIndex + 1} OF 8 · ${game.mode.name}`, scene.name);
-  hudBox(ctx, 284, y, 150, 'FOUND', `${game.found.size} / 7`, '#7dff9a');
+  hudBox(ctx, 24, y, 250, `SCENE ${game.sceneIndex + 1} OF 12 · ${game.mode.name}`, scene.name);
+  hudBox(ctx, 284, y, 150, 'FOUND', `${game.found.size} / 10`, '#7dff9a');
   hudBox(ctx, 444, y, 150, 'REMAINING', `${remaining(game)} LEFT`, '#ff8ac2');
   const clockAccent = game.freezeLeft > 0 ? '#8cd2ff' : (game.timeLeft <= 20 ? '#ff5d5d' : '#ffd93d');
   hudBox(ctx, 604, y, 150, game.freezeLeft > 0 ? '❄ FROZEN' : 'CLOCK', formatClock(game.timeLeft), clockAccent);
@@ -93,22 +93,22 @@ export function drawCurioTray(ctx, game, now) {
   ctx.stroke();
   ctx.textAlign = 'left';
   ctx.fillStyle = '#a8c8b8';
-  ctx.font = '700 13px Verdana, sans-serif';
-  ctx.fillText('CURIO TRAY', 40, y + 21);
+  ctx.font = '800 14px Verdana, sans-serif';
+  ctx.fillText('CURIO TRAY — 10 PER SCENE', 40, y + 21);
   ctx.fillStyle = '#ffe9a8';
-  ctx.font = '700 15px Georgia, serif';
+  ctx.font = '700 17px Georgia, serif';
   const message = now < game.messageUntil
     ? game.message
-    : 'Click a difference in either picture · H = hint · P = pause · arrows + Space = keyboard mark';
-  ctx.fillText(message, 40, y + 43);
+    : 'Click a difference in either picture · H = hint · P = pause';
+  ctx.fillText(message, 40, y + 44);
   scene.diffs.forEach((diff, i) => {
-    const cx = 880 + i * 52;
+    const cx = 826 + i * 44;
     const cy = y + 26;
     ctx.fillStyle = game.found.has(i) ? 'rgba(255,228,92,0.22)' : 'rgba(255,255,255,0.06)';
     ctx.strokeStyle = game.found.has(i) ? '#ffe45c' : 'rgba(168,200,184,0.4)';
     ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(cx, cy, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    if (game.found.has(i)) drawCurio(ctx, diff.kind, cx, cy, 17, diff.a || diff.b);
+    ctx.beginPath(); ctx.arc(cx, cy, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (game.found.has(i)) drawCurio(ctx, diff.kind, cx, cy, 15, diff.a || diff.b);
     else {
       ctx.fillStyle = '#a8c8b8';
       ctx.font = '800 17px Verdana, sans-serif';
@@ -125,10 +125,10 @@ export function drawContentStrip(ctx) {
   ctx.fillRect(0, 666, VIEW.w, 3);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffe9a8';
-  ctx.font = '800 25px Georgia, serif';
+  ctx.font = '800 31px Georgia, serif';
   ctx.fillText(
-    `${SCENES.length} SCENES · ${TOTAL_DIFFS} DIFFERENCES · 3 MODES · ${TOTAL_DIFFS} CURIOS · COMBO-FREEZE CLOCK`,
-    VIEW.w / 2, 701,
+    `${SCENES.length} SCENES · ${TOTAL_DIFFS} DIFFERENCES · 3 MODES · ${TOTAL_DIFFS} CURIOS`,
+    VIEW.w / 2, 703,
   );
 }
 
