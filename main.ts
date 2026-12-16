@@ -4,7 +4,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Submit with the formal title:
-//   --title "The Clockwork Conservatory — Spot 56 Differences Across 8 Glasshouse Scenes, Chain Finds to Freeze Time (3 Modes, 56 Curios)"
+//   --title "The Clockwork Conservatory — Spot 120 Differences Across 12 Glasshouse Scenes, Chain Finds to Freeze Time (3 Modes, 120 Curios)"
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
